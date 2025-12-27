@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing URL Detection Tool</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script defer src="/static/script.js"></script>
+</head>
+<body>
+
+<main class="page-center">
+    <div class="glass">
+
+        <!-- MAIN HEADING -->
+        <h1 class="main-title">PHISHING URL DETECTION TOOL</h1>
+
+        <!-- SUBTITLE -->
+        <p class="desc">
+            Machine Learning based system for detecting phishing websites
+            using URL structure and behavioral analysis.
+        </p>
+
+        <!-- FORM -->
+        <form method="POST" onsubmit="startScan()">
+            <div class="input-box">
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="Enter URL to scan (https://example.com)"
+                    required
+                >
+                <span>🌐</span>
+            </div>
+
+            <button type="submit">Scan URL</button>
+        </form>
+
+        <!-- SCAN ANIMATION -->
+        <div id="scan" class="scan hidden">
+            <div class="bar"></div>
+            <p>Analyzing URL features...</p>
+        </div>
+
+        <!-- RESULT -->
+       {% if result is not none %}
+        <div class="output">
+            <span class="badge
+            {% if 'Phishing' in result %}danger{% else %}safe{% endif %}">
+        {{ result }}
+    </span>
+</div>
+{% endif %}
+
+
+    </div>
+</main>
+
+<footer>
+    © 2025 | Machine Learning Based Phishing Detection
+</footer>
+
+</body>
+</html>
